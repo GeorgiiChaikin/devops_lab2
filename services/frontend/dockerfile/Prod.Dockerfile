@@ -48,4 +48,4 @@ RUN mkdir /var/www \
 # TODO: в самую последнюю очередь копируем
 # транспилированный код из папки /app/dist слоя сборки
 # в папку для nginx из слоя выполнения. /ush/share/nginx/html
-COPY --from=vue-builder /app/dist /usr/share/nginx/html
+COPY --from=vite-builder /app/dist /usr/share/nginx/html

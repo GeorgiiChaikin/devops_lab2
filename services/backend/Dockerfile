@@ -25,7 +25,7 @@ FROM python:3.14-slim-bookworm AS runtime
 
 # TODO: нужно скопировать содержимое папки /app из слоя builder
 # в слой runtime в папку /app
-COPY --from=builder /app/app /app
+COPY --from=builder /app /app
 
 WORKDIR /app
 
@@ -34,8 +34,9 @@ WORKDIR /app
 # в окружении /app/.venv/
 
 ENV PATH="/app/.venv/bin:$PATH"
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=./
+#ENV PYTHONDONTWRITEBYTECODE=1
+#ENV PYTHONUNBUFFERED=1
 RUN unset PYTHONHOME
 
 # В самую последнюю очередь копируем исходный код из папки
